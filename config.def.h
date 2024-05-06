@@ -93,9 +93,9 @@ static const Key keys[] = {
   { MODKEY,                       XK_e,                      spawn,          {.v = explorercmd } },
 
     /* Volume controls */
-  { 0,      	                    XF86XK_AudioRaiseVolume,   spawn,          SHCMD("amixer sset Master 5%+ ; pkill -RTMIN+10 dwmblocks") },
-	{ 0,      	                    XF86XK_AudioLowerVolume,   spawn,          SHCMD("amixer sset Master 5%- ; pkill -RTMIN+10 dwmblocks") },
-	{ 0,      	                    XF86XK_AudioMute,          spawn,          SHCMD("amixer set Master toggle; pkill -RTMIN+10 dwmblocks") },
+  { MODKEY,                       XK_F12,                    spawn,          SHCMD("amixer sset Master 5%+ ; pkill -RTMIN+10 dwmblocks") },
+	{ MODKEY,      	                XK_F11,                    spawn,          SHCMD("amixer sset Master 5%- ; pkill -RTMIN+10 dwmblocks") },
+	{ MODKEY,      	                XK_F9,                     spawn,          SHCMD("amixer set Master toggle; pkill -RTMIN+10 dwmblocks") },
 	
   { MODKEY,                       XK_b,                      togglebar,      {0} },
 	{ MODKEY,                       XK_j,                      focusstack,     {.i = +1 } },

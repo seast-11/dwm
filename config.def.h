@@ -78,12 +78,16 @@ static const char *browsercmd[]  = { "firefox", NULL };
 static const char *incognitocmd[]  = { "firefox", "--private-window" };
 static const char *explorercmd[]  = { "pcmanfm", NULL };
 static const char *powercmd[]  = { "/home/sean/.local/bin/power_menu", NULL };
+static const char *shutdowncmd[]  = { "shutdown", "now", NULL };
+static const char *rebootcmd[]  = { "reboot", NULL };
 
 static const Key keys[] = {
 	/* modifier                     key                        function        argument */
 
   /* System controls */
 	{ MODKEY|ShiftMask,             XK_p,                      spawn,          {.v = powercmd } },
+  { MODKEY|ShiftMask,             XK_r,                      spawn,          {.v = rebootcmd } },
+  { MODKEY|ShiftMask,             XK_s,                      spawn,          {.v = shutdowncmd } },
 	{ MODKEY,                       XK_p,                      spawn,          {.v = dmenucmd } },
   { MODKEY|ShiftMask,             XK_l,                      spawn,          SHCMD("i3lock-fancy") },
 

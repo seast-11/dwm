@@ -1,2 +1,0 @@
-# dwm
-custom dwm build

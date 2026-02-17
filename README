@@ -1,0 +1,177 @@
+# dwm - Custom Build
+
+My personal build of [dwm](https://dwm.suckless.org/), the dynamic window manager from suckless. Built on dwm 6.4 with a curated set of patches and a customized `config.h`.
+
+---
+
+## Patches
+
+### `dwm-status2d-systray-6.4.diff`
+Adds two features in one patch: **status2d** allows the status bar to render colored text and rectangles using inline color codes (e.g. `^c#ff0000^` for red), and **systray** embeds a system tray directly into the dwm bar for applets like network managers, volume controls, and clipboard managers.
+
+### `dwm-xrdb-6.4.diff`
+Allows dwm to read colors from your Xresources database (`~/.Xresources`) at runtime. This means your colorscheme can be managed centrally and applied live with `xrdb` without recompiling. The keybind `Mod+F5` triggers a live reload.
+
+### `dwm-pertag-20200914-61bb8b2.diff`
+Makes layout, master count (`nmaster`), and master factor (`mfact`) settings **per-tag** rather than global. Without this patch, changing the layout on tag 3 would affect all tags. With it, each tag remembers its own layout independently.
+
+### `dwm-uselessgap-20211119-58414bee958f2.diff`
+Adds configurable gaps between windows and between windows and the screen edge. Controlled by the `gappx` variable in `config.h` (currently set to 20px).
+
+### `dwm-movestack-20211115-a786211.diff`
+Adds the ability to move windows up and down the client stack while keeping focus on them. Bound to `Mod+Shift+J` and `Mod+Shift+K` in this build.
+
+### `dwm-hide_vacant_tags-6.4.diff`
+Hides tag indicators on the bar for tags that have no windows assigned to them, keeping the bar clean and uncluttered.
+
+### `dwm-defaulttransparency-r1521.diff`
+Adds alpha transparency support to the dwm bar and window borders, allowing compositors like `picom` to apply real transparency rather than a flat opaque bar.
+
+### `dwm-alwayscenter-20200625-f04cac6.diff`
+Forces all floating windows to spawn centered on screen rather than in the top-left corner.
+
+### `dwm-cfacts-20200913-61bb8b2.diff`
+Adds a per-window size factor for the tiling layout, allowing individual windows in the master and stack columns to be resized vertically relative to their siblings. Without this patch, windows in each column always share space equally.
+
+### `dwm-urg-border.diff`
+Changes the border color of windows that have sent an urgency hint (e.g., a terminal beeping or a chat notification), making it easy to spot which window needs your attention.
+
+---
+
+## Configuration (`config.h`)
+
+### Appearance
+
+| Setting | Value | Description |
+|---|---|---|
+| `borderpx` | 5 | Window border thickness in pixels |
+| `gappx` | 20 | Gap size between windows |
+| `snap` | 32 | Snap distance for floating windows |
+| Font | JetBrainsMono Nerd Font 12px | Used for bar text and dmenu |
+
+Colors are sourced from Xresources at runtime via the xrdb patch, with fallback defaults defined in `config.h` (dark background `#222222`, blue selection `#005577`).
+
+### Tags
+
+Nine tags labeled `1`–`9`. Gimp is hardcoded to open as a floating window on whichever tag it's launched on.
+
+### Layouts
+
+Three layouts are available, cycled through with keybinds:
+
+- `[]=` **Tile** — master window on the left, stack on the right (default)
+- `><>` **Float** — all windows float freely
+- `[M]` **Monocle** — all windows are fullscreen/stacked, one visible at a time
+
+Master area defaults to 55% of the screen (`mfact = 0.55`) with one window in the master area.
+
+### Keybindings
+
+`MODKEY` is the **Super (Windows) key**.
+
+#### Applications
+| Keybind | Action | Source |
+|---|---|---|
+| `Mod + Return` | Launch terminal (alacritty) | standard |
+| `Mod + P` | Launch dmenu | standard |
+| `Mod + W` | Launch browser (librewolf) | standard |
+
+| `Mod + Y` | Launch browser in private/incognito mode | standard |
+| `Mod + E` | Launch file manager (pcmanfm) | standard |
+
+#### Power
+| Keybind | Action | Source |
+|---|---|---|
+| `Mod + Shift + P` | Power menu | standard |
+| `Mod + Shift + R` | Reboot immediately | standard |
+| `Mod + Shift + S` | Shutdown immediately | standard |
+
+#### Audio
+| Keybind | Action | Source |
+|---|---|---|
+| `Mod + F12` | Volume up 5% | standard |
+| `Mod + F11` | Volume down 5% | standard |
+| `Mod + F9` | Toggle mute | standard |
+
+All audio commands also signal `dwmblocks` to update the status bar immediately.
+
+#### Window Management
+| Keybind | Action | Source |
+|---|---|---|
+| `Mod + J / K` | Focus next/previous window | standard |
+| `Mod + Shift + J / K` | Move window down/up the stack | movestack patch |
+| `Mod + H / L` | Decrease/increase master area width | standard |
+| `Mod + I / D` | Increase/decrease number of master windows | standard |
+| `Mod + Shift + Return` | Promote focused window to master | standard |
+| `Mod + C` | Close focused window | standard |
+| `Mod + Space` | Toggle last used layout | standard |
+| `Mod + Shift + Space` | Toggle floating for focused window | standard |
+| `Mod + T` | Tile layout | standard |
+| `Mod + F` | Float layout | standard |
+| `Mod + M` | Monocle layout | standard |
+| `Mod + B` | Toggle bar visibility | standard |
+| `Mod + F5` | Reload colors from Xresources | xrdb patch |
+| `Mod + '` | Grow focused window vertically | cfacts patch |
+| `Mod + ;` | Shrink focused window vertically | cfacts patch |
+| `Mod + Shift + O` | Reset window to equal size | cfacts patch |
+
+#### Tags
+| Keybind | Action | Source |
+|---|---|---|
+| `Mod + [1–9]` | Switch to tag | standard |
+| `Mod + Ctrl + [1–9]` | Toggle tag view | standard |
+| `Mod + Shift + [1–9]` | Move window to tag | standard |
+| `Mod + 0` | View all tags | standard |
+| `Mod + Shift + 0` | Assign window to all tags | standard |
+
+#### Multi-monitor
+| Keybind | Action | Source |
+|---|---|---|
+| `Mod + ,` / `Mod + .` | Focus previous/next monitor | standard |
+| `Mod + Shift + ,` / `Mod + Shift + .` | Move window to previous/next monitor | standard |
+
+#### Session
+| Keybind | Action | Source |
+|---|---|---|
+| `Mod + Shift + Q` | Quit dwm | standard |
+
+### Mouse Bindings
+
+| Binding | Action |
+|---|---|
+| `Mod + Left Click` (on window) | Move window |
+| `Mod + Right Click` (on window) | Resize window |
+| `Mod + Middle Click` (on window) | Toggle floating |
+| `Middle Click` (on title bar) | Promote to master |
+| `Middle Click` (on status bar) | Spawn terminal |
+| `Left Click` (layout symbol) | Cycle layout |
+| `Right Click` (layout symbol) | Monocle layout |
+
+---
+
+## Dependencies
+
+- `alacritty` — terminal
+- `librewolf` — browser
+- `pcmanfm` — file manager
+- `dmenu` — application launcher (custom script at `~/.local/bin/dmen`)
+- `dwmblocks` — status bar blocks (receives signals for audio updates)
+- `amixer` — ALSA audio control
+- `picom` — compositor (for transparency patch)
+- `JetBrainsMono Nerd Font` — bar font
+
+---
+
+## Building
+
+```sh
+git clone <your-repo>
+cd dwm
+sudo make clean install
+```
+
+Patches are already applied. To reapply from scratch:
+
+```sh
+patch -p1 < patches/dwm-<patchname>.diff
+```

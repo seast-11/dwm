@@ -69,19 +69,17 @@ static const Layout layouts[] = {
 /* commands */
 static char dmenumon[2] =
     "0"; /* component of dmenucmd, manipulated in spawn() */
-static const char *dmenucmd[] = {"/home/sean/.local/bin/dmen", NULL};
+static const char *dmenucmd[] = {"/home/sean/.local/bin/dmen.sh", NULL};
 static const char *termcmd[] = {"alacritty", NULL};
 static const char *browsercmd[] = {"librewolf", NULL};
 static const char *incognitocmd[] = {"librewolf", "--private-window"};
 static const char *explorercmd[] = {"pcmanfm", NULL};
-static const char *powercmd[] = {"/home/sean/.local/bin/power_menu", NULL};
 static const char *shutdowncmd[] = {"shutdown", "now", NULL};
 static const char *rebootcmd[] = {"reboot", NULL};
 
 #include "movestack.c"
 static const Key keys[] = {
 /* modifier                     key        function        argument */
-{ MODKEY | ShiftMask,           XK_p,      spawn,          {.v = powercmd}},
 { MODKEY | ShiftMask,           XK_r,      spawn,          {.v = rebootcmd}},
 { MODKEY | ShiftMask,           XK_s,      spawn,          {.v = shutdowncmd}},
 { MODKEY,                       XK_p,      spawn,          {.v = dmenucmd } },

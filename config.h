@@ -2,6 +2,7 @@
 
 /* appearance */
 #include <X11/X.h>
+#include <X11/XF86keysym.h>
 static const unsigned int borderpx = 5; /* border pixel of windows */
 static const unsigned int gappx     = 20;        /* gaps between windows */
 static const unsigned int snap = 32;    /* snap pixel */
@@ -12,8 +13,8 @@ static const int systraypinningfailfirst = 1;   /* 1: if pinning fails, display 
 static const int showsystray        = 1;        /* 0 means no systray */
 static const int showbar = 1;           /* 0 means no bar */
 static const int topbar = 1;            /* 0 means bottom bar */
-static const char *fonts[] = { "JetBrainsMono Nerd Font:size=12:antialias=true:autohint=true" };
-static const char dmenufont[] = "JetBrainsMono Nerd Font:size=12:antialias=true:autohint=true";
+static const char *fonts[] = { "JetBrainsMono Nerd Font:size=22:antialias=true:autohint=true" };
+static const char dmenufont[] = "JetBrainsMono Nerd Font:size=22:antialias=true:autohint=true";
 
 static char normbgcolor[]           = "#222222";
 static char normbordercolor[]       = "#444444";
@@ -69,28 +70,29 @@ static const Layout layouts[] = {
 /* commands */
 static char dmenumon[2] =
     "0"; /* component of dmenucmd, manipulated in spawn() */
-static const char *dmenucmd[] = {"/home/sean/.local/bin/dmen.sh", NULL};
+static const char *dmenucmd[] = {"run_rofi.sh", NULL};
 static const char *termcmd[] = {"alacritty", NULL};
 static const char *browsercmd[] = {"librewolf", NULL};
 static const char *incognitocmd[] = {"librewolf", "--private-window"};
 static const char *explorercmd[] = {"pcmanfm", NULL};
 static const char *shutdowncmd[] = {"shutdown", "now", NULL};
 static const char *rebootcmd[] = {"reboot", NULL};
+static const char *slockcmd[] = {"slock", NULL};
+static const char *flameshotcmd[] = { "flameshot", "gui", NULL };
 
 #include "movestack.c"
 static const Key keys[] = {
 /* modifier                     key        function        argument */
 { MODKEY | ShiftMask,           XK_r,      spawn,          {.v = rebootcmd}},
 { MODKEY | ShiftMask,           XK_s,      spawn,          {.v = shutdowncmd}},
+{ MODKEY | ShiftMask,           XK_l,      spawn,          {.v = slockcmd}},
 { MODKEY,                       XK_p,      spawn,          {.v = dmenucmd } },
 { MODKEY,                       XK_Return, spawn,          {.v = termcmd } },
 { MODKEY,                       XK_w,      spawn,          {.v = browsercmd}},
 { MODKEY,                       XK_y,      spawn,          {.v = incognitocmd}},
 { MODKEY,                       XK_e,      spawn,          {.v = explorercmd}},
+{ 0,                            XK_Print,  spawn,          {.v = flameshotcmd } },
 { MODKEY,                       XK_F5,     xrdb,           {.v = NULL } },
-{ MODKEY,                       XK_F12,    spawn,          SHCMD("amixer sset Master 5%+ ; pkill -RTMIN+10 dwmblocks") },
-{ MODKEY,      	                XK_F11,    spawn,          SHCMD("amixer sset Master 5%- ; pkill -RTMIN+10 dwmblocks") },
-{ MODKEY,      	                XK_F9,     spawn,          SHCMD("amixer set Master toggle; pkill -RTMIN+10 dwmblocks") },
 { MODKEY,                       XK_b,      togglebar,      {0} },
 { MODKEY|ShiftMask,             XK_j,      movestack,      {.i = +1 } },
 { MODKEY|ShiftMask,             XK_k,      movestack,      {.i = -1 } },
@@ -127,6 +129,11 @@ TAGKEYS(                        XK_7,                      6)
 TAGKEYS(                        XK_8,                      7)
 TAGKEYS(                        XK_9,                      8)
 { MODKEY|ShiftMask,             XK_q,      quit,           {0} },
+
+/* Media keys */
+{ 0, XF86XK_AudioMute,          spawn,                      SHCMD("amixer set Master toggle; pkill -RTMIN+10 dwmblocks") },
+{ 0, XF86XK_AudioRaiseVolume,   spawn,                      SHCMD("amixer sset Master 5%+ ; pkill -RTMIN+10 dwmblocks") },
+{ 0, XF86XK_AudioLowerVolume,   spawn,                      SHCMD("amixer sset Master 5%- ; pkill -RTMIN+10 dwmblocks") },
 };
 
 /* button definitions */
